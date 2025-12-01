@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+        Assignment: Portfolio DOM Interaction
+        Student: Davonta Gardner
+        Date: 11/30/2025
+        Purpose: Demonstrate DOM manipulation, timed confirmations, and dynamic content.
+    -->
+    <meta charset="UTF-8">
+    <title>DAVGAR4646 Portfolio – DOM Interaction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f4f4f4;
+        }
+
+        header {
+            background: #333;
+            color: white;
+            padding: 20px;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-top: 40px;
+        }
+
+        #projects, #about, #contact {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+        }
+
+        .highlight {
+            border: 2px solid #0077ff;
+            padding: 10px;
+            border-radius: 6px;
+            background: #eef6ff;
+        }
+
+        #notification {
+            background: #ffe58a;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            display: none;
+        }
+
+        #loadingMessage, #confirmationMessage {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        #loadingMessage {
+            background: #d9ecff;
+            border: 1px solid #0077cc;
+        }
+
+        #confirmationMessage {
+            background: #d4ffd8;
+            border: 1px solid #009933;
+        }
+    </style>
+</head>
+<body>
+
+<header>DAVGAR4646 Portfolio – DOM Interaction</header>
+
+<div id="notification">Welcome back! New content has been added.</div>
+
+<section id="about">
+    <h2>About Me</h2>
+    <p>My name is Davonta. I am studying software development and building interactive web applications.</p>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+    <p>Below are some of my recent works.</p>
+</section>
+
+<section id="contact">
+    <h2>Contact Me</h2>
+    <form id="contactForm">
+        <label>Your Message:</label><br>
+        <textarea id="messageInput" rows="4" cols="40"></textarea><br><br>
+        <button type="submit">Send Message</button>
+    </form>
+
+    <div id="loadingMessage"></div>
+    <div id="confirmationMessage"></div>
+</section>
+
+<script>
+// -----------------------------------------------------------
+// 1. Dynamically Add a New Paragraph to "Projects"
+// -----------------------------------------------------------
+const newParagraph = document.createElement("p");
+newParagraph.textContent = "🔧 NEW PROJECT: I recently built a timed popup confirmation system using JavaScript!";
+document.getElementById("projects").appendChild(newParagraph);
+
+// -----------------------------------------------------------
+// 2. Modify Existing Elements Using Selectors
+// -----------------------------------------------------------
+document.querySelector("#about h2").textContent = "About Me (Updated with JavaScript)";
+document.querySelector("#about").classList.add("highlight");
+
+// -----------------------------------------------------------
+// 3. Show Notification Message After a Delay
+// -----------------------------------------------------------
+setTimeout(() => {
+    document.getElementById("notification").style.display = "block";
+}, 1500);
+
+// -----------------------------------------------------------
+// 4. Contact Form Timed Confirmation
+// -----------------------------------------------------------
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+    event.preventDefault(); // Prevent page reload
+
+    const loadingDiv = document.getElementById("loadingMessage");
+    const confirmDiv = document.getElementById("confirmationMessage");
+
+    loadingDiv.textContent = "Sending message...";
+    confirmDiv.textContent = "";
+
+    setTimeout(() => {
+        loadingDiv.textContent = "";
+        confirmDiv.textContent = "Message sent successfully!";
+    }, 2500);
+});
+</script>
+
+</body>
+</html>
