@@ -1,0 +1,61 @@
+<!-- Welcome Modal -->
+<div id="welcomeModal" class="modal">
+  <div class="modal-content">
+    <p>This page is a work in progress.</p>
+    <button id="closeModal">Close</button>
+  </div>
+</div>
+
+/* Modal overlay */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.dark-mode .modal-content {
+  background: #1e1e1e;
+  color: white;
+}
+
+// Show modal on page load
+window.addEventListener("load", () => {
+  document.getElementById("welcomeModal").style.display = "flex";
+});
+
+// Close modal
+document.getElementById("closeModal").addEventListener("click", () => {
+  document.getElementById("welcomeModal").style.display = "none";
+});
+const darkToggle = document.getElementById("darkModeToggle");
+
+// Apply saved preference
+if (localStorage.getItem("darkMode") === "enabled") {
+  document.body.classList.add("dark-mode");
+  darkToggle.checked = true;
+}
+
+// Toggle + save preference
+darkToggle.addEventListener("change", () => {
+  if (darkToggle.checked) {
+    document.body.classList.add("dark-mode");
+    localStorage.setItem("darkMode", "enabled");
+  } else {
+    document.body.classList.remove("dark-mode");
+    localStorage.setItem("darkMode", "disabled");
+  }
+});
